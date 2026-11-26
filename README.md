@@ -57,7 +57,7 @@ The simulator assumes the expected total is available to the agent, does not mod
 
 ## Licence
 
-Code: MIT ([`LICENSE`](LICENSE)). Generated data: CC BY-SA 4.0, as on the Kaggle dataset.
+Code: MIT ([`LICENSE`](LICENSE)). Generated data: CC BY 4.0 ([`DATA_LICENSE.txt`](DATA_LICENSE.txt)), as on the Kaggle dataset.
 
 ## References
 
