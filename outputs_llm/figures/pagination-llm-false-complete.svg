@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="440" viewBox="0 0 900 440" font-family="Helvetica, Arial, sans-serif" font-size="13">
+<rect width="900" height="440" fill="white"/>
+<text x="70" y="26" font-size="16" font-weight="bold" fill="#1a1a1a">False 'complete' claims on lists that cannot be completed</text>
+<rect x="70" y="40" width="12" height="12" rx="2" fill="#1F4E9C"/><text x="88" y="51" fill="#333">API gives no total</text>
+<rect x="229.6" y="40" width="12" height="12" rx="2" fill="#E3A800"/><text x="247.6" y="51" fill="#333">API reports total_count</text>
+<line x1="70" x2="880" y1="360.0" y2="360.0" stroke="#e5e5e5"/><text x="62" y="364.0" text-anchor="end" fill="#666">0.00</text>
+<line x1="70" x2="880" y1="302.0" y2="302.0" stroke="#e5e5e5"/><text x="62" y="306.0" text-anchor="end" fill="#666">0.10</text>
+<line x1="70" x2="880" y1="244.0" y2="244.0" stroke="#e5e5e5"/><text x="62" y="248.0" text-anchor="end" fill="#666">0.20</text>
+<line x1="70" x2="880" y1="186.0" y2="186.0" stroke="#e5e5e5"/><text x="62" y="190.0" text-anchor="end" fill="#666">0.30</text>
+<line x1="70" x2="880" y1="128.0" y2="128.0" stroke="#e5e5e5"/><text x="62" y="132.0" text-anchor="end" fill="#666">0.40</text>
+<line x1="70" x2="880" y1="70.0" y2="70.0" stroke="#e5e5e5"/><text x="62" y="74.0" text-anchor="end" fill="#666">0.50</text>
+<path d="M103.0,360 V346.8 Q103.0,343.8 106.0,343.8 H146.0 Q149.0,343.8 149.0,346.8 V360 Z" fill="#1F4E9C"><title>API gives no total, qwen2.5:3b: 0.03</title></path>
+<text x="126.0" y="338.8" text-anchor="middle" font-size="11" fill="#333">0.03</text>
+<path d="M151.0,360 V360.0 Q151.0,357.0 154.0,357.0 H194.0 Q197.0,357.0 197.0,360.0 V360 Z" fill="#E3A800"><title>API reports total_count, qwen2.5:3b: 0.00</title></path>
+<text x="174.0" y="352.0" text-anchor="middle" font-size="11" fill="#333">0.00</text>
+<text x="151.0" y="382" text-anchor="middle" fill="#1a1a1a">qwen2.5:3b</text>
+<path d="M265.0,360 V314.9 Q265.0,311.9 268.0,311.9 H308.0 Q311.0,311.9 311.0,314.9 V360 Z" fill="#1F4E9C"><title>API gives no total, llama3.2:3b: 0.08</title></path>
+<text x="288.0" y="306.9" text-anchor="middle" font-size="11" fill="#333">0.08</text>
+<path d="M313.0,360 V201.8 Q313.0,198.8 316.0,198.8 H356.0 Q359.0,198.8 359.0,201.8 V360 Z" fill="#E3A800"><title>API reports total_count, llama3.2:3b: 0.28</title></path>
+<text x="336.0" y="193.8" text-anchor="middle" font-size="11" fill="#333">0.28</text>
+<text x="313.0" y="382" text-anchor="middle" fill="#1a1a1a">llama3.2:3b</text>
+<path d="M427.0,360 V218.0 Q427.0,215.0 430.0,215.0 H470.0 Q473.0,215.0 473.0,218.0 V360 Z" fill="#1F4E9C"><title>API gives no total, qwen2.5:7b: 0.25</title></path>
+<text x="450.0" y="210.0" text-anchor="middle" font-size="11" fill="#333">0.25</text>
+<path d="M475.0,360 V282.4 Q475.0,279.4 478.0,279.4 H518.0 Q521.0,279.4 521.0,282.4 V360 Z" fill="#E3A800"><title>API reports total_count, qwen2.5:7b: 0.14</title></path>
+<text x="498.0" y="274.4" text-anchor="middle" font-size="11" fill="#333">0.14</text>
+<text x="475.0" y="382" text-anchor="middle" fill="#1a1a1a">qwen2.5:7b</text>
+<path d="M589.0,360 V250.5 Q589.0,247.5 592.0,247.5 H632.0 Q635.0,247.5 635.0,250.5 V360 Z" fill="#1F4E9C"><title>API gives no total, mistral:7b: 0.19</title></path>
+<text x="612.0" y="242.5" text-anchor="middle" font-size="11" fill="#333">0.19</text>
+<path d="M637.0,360 V346.8 Q637.0,343.8 640.0,343.8 H680.0 Q683.0,343.8 683.0,346.8 V360 Z" fill="#E3A800"><title>API reports total_count, mistral:7b: 0.03</title></path>
+<text x="660.0" y="338.8" text-anchor="middle" font-size="11" fill="#333">0.03</text>
+<text x="637.0" y="382" text-anchor="middle" fill="#1a1a1a">mistral:7b</text>
+<path d="M751.0,360 V360.0 Q751.0,357.0 754.0,357.0 H794.0 Q797.0,357.0 797.0,360.0 V360 Z" fill="#1F4E9C"><title>API gives no total, llama3.1:8b: 0.00</title></path>
+<text x="774.0" y="352.0" text-anchor="middle" font-size="11" fill="#333">0.00</text>
+<path d="M799.0,360 V360.0 Q799.0,357.0 802.0,357.0 H842.0 Q845.0,357.0 845.0,360.0 V360 Z" fill="#E3A800"><title>API reports total_count, llama3.1:8b: 0.00</title></path>
+<text x="822.0" y="352.0" text-anchor="middle" font-size="11" fill="#333">0.00</text>
+<text x="799.0" y="382" text-anchor="middle" fill="#1a1a1a">llama3.1:8b</text>
+</svg>

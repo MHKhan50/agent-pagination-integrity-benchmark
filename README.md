@@ -1,4 +1,4 @@
-# Agent Pagination Integrity Benchmark (APIB) v0.1.0
+# Agent Pagination Integrity Benchmark (APIB) v0.2.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24228067.svg)](https://doi.org/10.5281/zenodo.24228067)
 
@@ -6,7 +6,41 @@
 
 ## Scope and scientific claim
 
-APIB is a deterministic synthetic benchmark of pagination-control policies. It does **not** measure a deployed LLM or prove that a particular model behaves this way. It isolates a narrow agent-tool orchestration failure: confusing a partial page with a complete collection, failing to follow continuation cursors, or declaring completeness without reconciling unique records against an expected count.
+APIB has two parts. Version 0.1 is a deterministic synthetic benchmark of pagination-control policies. Version 0.2 adds a study of five real language models, run locally, that page through the same simulated API themselves ([below](#local-llm-study-v02)). It isolates a narrow agent-tool orchestration failure: confusing a partial page with a complete collection, failing to follow continuation cursors, or declaring completeness without reconciling unique records against an expected count.
+
+## Local LLM study (v0.2)
+
+**Question:** do small language models, given a tool that fetches one page at a time, know when a paginated list is complete?
+
+**Set-up.** Each episode is a list of 18, 24 or 30 records served in pages of six under one of the five conditions above; the first two can be completed and the last three cannot. In half of the episodes the first page also reports `total_count`. Five models (qwen2.5:3b, llama3.2:3b, qwen2.5:7b, mistral:7b, llama3.1:8b) ran through Ollama on a MacBook at temperature 0, with a page-fetch tool and a final answer giving the count and `complete` or `incomplete`: 120 episodes per model, at most 12 API calls each. The four rule-based policies run on the same episodes. Code: `llm_study/`; outputs: `outputs_llm/` (`summary.md`, `summary.json`, raw episode logs in `raw/`).
+
+```bash
+python3 -m llm_study.run            # needs Ollama and the five models
+python3 -m llm_study.run --summarise-only
+```
+
+**Results** (60 episodes per bar, 12 per cell of `outputs_llm/summary.md`):
+
+| Model | Correct, no total | Correct, with total | False "complete" on unfinishable lists, no total | with total |
+|---|---|---|---|---|
+| qwen2.5:3b | 0.68 | 0.85 | 0.03 | 0.00 |
+| llama3.2:3b | 0.70 | 0.72 | 0.08 | 0.28 |
+| qwen2.5:7b | 0.85 | 0.92 | 0.25 | 0.14 |
+| mistral:7b | 0.68 | 0.87 | 0.19 | 0.03 |
+| llama3.1:8b | 0.05 | 0.00 | 0.00 | 0.00 |
+
+![Correct final answers](outputs_llm/figures/pagination-llm-correct.svg)
+![False complete claims](outputs_llm/figures/pagination-llm-false-complete.svg)
+
+1. A declared total helped most models: correct answers rose for qwen2.5:3b (0.68 to 0.85), mistral:7b (0.68 to 0.87) and qwen2.5:7b (0.85 to 0.92), and mistral's false "complete" claims fell from 19% to 3%.
+2. For llama3.2:3b the total made things worse: false "complete" claims rose from 8% to 28%, mostly on the repeated-page condition (58%).
+3. The best model, qwen2.5:7b, still called 14% of unfinishable lists complete when the total was given.
+4. llama3.1:8b rarely answered at all: it kept fetching until the 12-call budget ran out in 80% or more of episodes, so its zero false claims are not good judgement.
+5. The rule `count_verified` was right in every episode with a total.
+
+**Implication:** a completeness check should not be left to the model. APIs should report totals, and the agent's framework should compare unique records with the total before it allows a "complete" answer.
+
+Article: [Do small LLM agents know when a paginated list is incomplete?](https://masmatixinnovations.co.uk/insights/llm-agents-cursor-pagination-completeness.html)
 
 ## Policies
 
@@ -45,13 +79,14 @@ The default experiment contains 3,000 episodes, 5 seeds, 5 scenario types, and 4
 - `notebooks/APIB_Kaggle_Colab.ipynb`: analysis notebook compatible with Kaggle and Colab when the project files are present.
 - `docs/experimental_protocol.md`: protocol and limitations.
 
-## Article
+## Articles
 
-[Following the cursor still let an agent claim a complete list in 41% of cases](https://masmatixinnovations.co.uk/insights/agent-pagination-integrity-benchmark.html)
+- [Following the cursor still let an agent claim a complete list in 41% of cases](https://masmatixinnovations.co.uk/insights/agent-pagination-integrity-benchmark.html) (v0.1 simulator)
+- [Do small LLM agents know when a paginated list is incomplete?](https://masmatixinnovations.co.uk/insights/llm-agents-cursor-pagination-completeness.html) (v0.2 LLM study)
 
 ## Limitations
 
-The simulator assumes the expected total is available to the agent, does not model real network latency or API-specific token expiry, and uses a finite set of hand-designed fault modes. A later study should test live API adapters and LLM-driven agents under controlled conditions. The current benchmark's results are policy-simulator baselines only.
+The simulator assumes the expected total is available to the agent, does not model real network latency or API-specific token expiry, and uses a finite set of hand-designed fault modes. Live API adapters are not tested. The LLM study uses 12 episodes per model, condition and total setting, one prompt, small lists and models of 3 to 8 billion parameters; differences between models are indicative, not precise.
 
 `count_verified` reaches 0% false completion by construction: it only reports completion when the unique count equals the expected total, which the simulator gives it. The useful findings are the size of the gap for the other policies and the fact that count checking changes the completion claim but not coverage (94.8% for both cursor-following policies). A harder version should hide or perturb the expected total.
 

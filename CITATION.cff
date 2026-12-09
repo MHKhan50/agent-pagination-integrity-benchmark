@@ -1,9 +1,9 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 title: "Agent Pagination Integrity Benchmark (APIB)"
-version: 0.1.0
+version: 0.2.0
 doi: 10.5281/zenodo.24228067
-date-released: 2026-11-14
+date-released: 2026-12-09
 type: software
 authors:
   - family-names: Hussain
@@ -16,3 +16,4 @@ keywords:
   - tool use
   - pagination
   - synthetic benchmark
+  - large language models
