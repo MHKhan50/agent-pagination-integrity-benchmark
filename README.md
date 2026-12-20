@@ -99,3 +99,9 @@ Code: MIT ([`LICENSE`](LICENSE)). Generated data: CC BY 4.0 ([`DATA_LICENSE.txt`
 1. Kehkashan et al. (2026), *From benchmarks to deployment: a comprehensive review of agentic AI evaluation*, Artificial Intelligence Review. https://doi.org/10.1007/s10462-026-11571-0
 2. Google Ad Manager API, *Pagination*: documents that a page may contain fewer results, including zero, while a `nextPageToken` still signals continuation. https://developers.google.com/ad-manager/api/beta/pagination
 3. Microsoft Graph, *Paging*: documents cursor handling and persistence of the last successful continuation token. https://learn.microsoft.com/en-us/graph/paging
+
+## Authors
+
+**Muzammal Hussain**
+
+Software engineer, data scientist and AI researcher based in Glasgow, United Kingdom (ORCID: [0009-0001-2570-5686](https://orcid.org/0009-0001-2570-5686)).
