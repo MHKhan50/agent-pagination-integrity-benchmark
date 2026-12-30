@@ -91,6 +91,11 @@ The simulator assumes the expected total is available to the agent, does not mod
 
 `count_verified` reaches 0% false completion by construction: it only reports completion when the unique count equals the expected total, which the simulator gives it. The useful findings are the size of the gap for the other policies and the fact that count checking changes the completion claim but not coverage (94.8% for both cursor-following policies). A harder version should hide or perturb the expected total.
 
+## Datasets, models and demos
+
+- Dataset (Kaggle): <https://www.kaggle.com/datasets/muzammalhussain11/agent-pagination-integrity-benchmark>
+- Dataset (Hugging Face): <https://huggingface.co/datasets/MHkhan50/agent-pagination-integrity>
+
 ## Licence
 
 Code: MIT ([`LICENSE`](LICENSE)). Generated data: CC BY 4.0 ([`DATA_LICENSE.txt`](DATA_LICENSE.txt)), as on the Kaggle dataset.
