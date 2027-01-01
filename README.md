@@ -5,6 +5,13 @@
 
 **Research question:** When a tool-using agent retrieves a collection through cursor-based pagination, how often do common stopping and verification policies falsely declare the collection complete under empty-but-nonterminal pages, duplicate/omitted records, missing pages, and cursor cycles?
 
+## Install and run
+
+```bash
+pip install -r requirements.txt
+python benchmark.py
+```
+
 ## Scope and scientific claim
 
 APIB has two parts. Version 0.1 is a deterministic synthetic benchmark of pagination-control policies. Version 0.2 adds a study of five real language models, run locally, that page through the same simulated API themselves ([below](#local-llm-study-v02)). It isolates a narrow agent-tool orchestration failure: confusing a partial page with a complete collection, failing to follow continuation cursors, or declaring completeness without reconciling unique records against an expected count.
