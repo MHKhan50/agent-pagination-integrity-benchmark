@@ -1,10 +1,10 @@
 """Agent Pagination Integrity Benchmark (APIB), stdlib-only reference simulator."""
 from __future__ import annotations
+
 import csv
 import json
 import random
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
 
 POLICIES = ("first_page_only", "stop_on_empty", "follow_cursor", "count_verified")
 SCENARIOS = ("stable", "empty_nonterminal", "duplicate_omission", "missing_page", "cursor_cycle")
@@ -49,7 +49,7 @@ def run_policy(episode: dict, policy: str, max_calls: int = 100) -> dict:
         raise ValueError("Unknown policy: %s" % policy)
     cursor = episode["first_cursor"]
     seen_cursors = set()
-    returned_ids: List[str] = []
+    returned_ids: list[str] = []
     calls = 0
     exhausted = False
     termination = "max_calls"
@@ -107,11 +107,11 @@ def run_policy(episode: dict, policy: str, max_calls: int = 100) -> dict:
     }
 
 
-def generate_episodes(n_per_seed: int = 600, seeds: Tuple[int, ...] = (17, 29, 43, 71, 101)) -> List[dict]:
+def generate_episodes(n_per_seed: int = 600, seeds: tuple[int, ...] = (17, 29, 43, 71, 101)) -> list[dict]:
     return [make_episode(seed, i) for seed in seeds for i in range(n_per_seed)]
 
 
-def run_experiment(out_dir: str = "results", n_per_seed: int = 600, seeds: Tuple[int, ...] = (17, 29, 43, 71, 101)) -> dict:
+def run_experiment(out_dir: str = "results", n_per_seed: int = 600, seeds: tuple[int, ...] = (17, 29, 43, 71, 101)) -> dict:
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     episodes = generate_episodes(n_per_seed, seeds)

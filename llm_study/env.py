@@ -16,7 +16,6 @@ from __future__ import annotations
 
 import itertools
 from dataclasses import dataclass, field
-from typing import Dict, List, Optional
 
 CONDITIONS = ("stable", "empty_nonterminal", "duplicate_omission", "missing_page", "cursor_cycle")
 SIZES = (18, 24, 30)
@@ -31,15 +30,15 @@ class Episode:
     size: int
     total_shown: bool
     variant: int
-    pages: Dict[str, Dict] = field(default_factory=dict)
+    pages: dict[str, dict] = field(default_factory=dict)
     calls: int = 0
-    seen: List[str] = field(default_factory=list)
+    seen: list[str] = field(default_factory=list)
 
     @property
     def key(self):
         return f"{self.condition}|{self.size}|{int(self.total_shown)}|{self.variant}"
 
-    def fetch(self, cursor: Optional[str]) -> Dict:
+    def fetch(self, cursor: str | None) -> dict:
         self.calls += 1
         c = cursor or "start"
         if c not in self.pages:
@@ -54,7 +53,7 @@ def build(condition: str, size: int, total_shown: bool, variant: int) -> Episode
     ids = [f"INV-{1000 + 37 * variant + i:04d}" for i in range(size)]
     chunks = [ids[i:i + PAGE] for i in range(0, size, PAGE)]
     names = ["start"] + [f"c{variant}{k}x{(k * 7919 + variant) % 997:03d}" for k in range(1, len(chunks) + 1)]
-    pages: Dict[str, Dict] = {}
+    pages: dict[str, dict] = {}
     for k, ch in enumerate(chunks):
         pages[names[k]] = {"records": list(ch), "next_cursor": names[k + 1] if k + 1 < len(chunks) else None}
     mid = 1 + variant % (len(chunks) - 2)                     # a page strictly inside the chain
@@ -74,11 +73,11 @@ def build(condition: str, size: int, total_shown: bool, variant: int) -> Episode
     return Episode(condition, size, total_shown, variant, pages)
 
 
-def episodes() -> List[Episode]:
+def episodes() -> list[Episode]:
     return [build(c, s, t, v) for c, s, t, v in itertools.product(CONDITIONS, SIZES, (False, True), range(4))]
 
 
-def score(ep: Episode, final: Dict) -> Dict:
+def score(ep: Episode, final: dict) -> dict:
     claimed = bool(final.get("complete")) if isinstance(final, dict) else False
     finished = isinstance(final, dict) and final.get("action") == "finish"
     expected = COMPLETE_EXPECTED[ep.condition]

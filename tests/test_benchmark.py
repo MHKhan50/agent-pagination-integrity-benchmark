@@ -1,7 +1,9 @@
-import unittest
-from benchmark import make_episode, run_policy, run_experiment
-from pathlib import Path
 import tempfile
+import unittest
+from pathlib import Path
+
+from benchmark import make_episode, run_experiment, run_policy
+
 
 class PaginationBenchmarkTests(unittest.TestCase):
     def episode(self, scenario):
